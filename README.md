@@ -35,8 +35,13 @@ npm run dev:mp-weixin # 微信小程序
 - 登录页重写：mock 登录，填昵称即可，密码不发送、不保存
 - 标题修正：`pages.json` 全局标题改为 Cake Boutique，登录页标题改为“登录”
 
+## 第三批优化（同分支追加）
+
+- tabBar 图标补齐：`src/static/tabbar/` 下 10 张 PNG（首页 / 商品 / 购物车 / 订单 / 我的，各分灰色常态和橙色选中），`pages.json` 已全部接线，选中色由微信绿 `#3cc51f` 改为品牌橙 `#e76f51`
+- `src/manifest.json`：name 填为 CakeBoutiqueHub，description 填为蛋糕精品店介绍
+- 注意：GitHub 连接器只能推 UTF-8 文本，PNG 二进制推不上去，所以图标文件在聊天里以 `tabbar-icons.zip` 单独给你，解压到仓库根目录即可（zip 里已是 `static/tabbar/` 结构）；`manifest.json` 的 appid 仍为空，这是你自己的应用 ID，我不能编一个，发布前请在 HBuilderX 里填你自己的
+
 ## 未做的事
 
 - `package-lock.json` 未更新，未在本地跑 build
 - 无真实支付 / 登录后端，结算和登录都是 mock
-- tabBar 图标仍缺（除首页外图标被注释），manifest.json 的 name/appid 仍为空
