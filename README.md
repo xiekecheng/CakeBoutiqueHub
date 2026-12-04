@@ -28,8 +28,15 @@ npm run dev:mp-weixin # 微信小程序
 1. `src/utils/request.js` 的 `BASE_URL` 改成后端域名
 2. `src/api/goods.js` 把 mock 调用换成 `request({ url: "/goods/list" })`（文件里已留示例注释）
 
+## 第二批优化（同分支追加）
+
+- 订单闭环：`src/stores/order.js`（本地持久化）+ 订单页重写，结算后订单会落到订单列表，不再只弹个框就丢了
+- 我的页重写：显示昵称 / 订单数 / 购物车件数，登录 / 退出登录
+- 登录页重写：mock 登录，填昵称即可，密码不发送、不保存
+- 标题修正：`pages.json` 全局标题改为 Cake Boutique，登录页标题改为“登录”
+
 ## 未做的事
 
 - `package-lock.json` 未更新，未在本地跑 build
-- 无真实支付 / 登录后端，结算是 mock，订单页仍是占位
-- tabBar 图标、登录页、订单页不在本次范围内
+- 无真实支付 / 登录后端，结算和登录都是 mock
+- tabBar 图标仍缺（除首页外图标被注释），manifest.json 的 name/appid 仍为空

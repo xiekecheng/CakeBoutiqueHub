@@ -44,9 +44,11 @@
 
 <script setup>
 import { useCartStore } from "@/stores/cart.js";
+import { useOrderStore } from "@/stores/order.js";
 import { formatPrice } from "@/utils/format.js";
 
 const cartStore = useCartStore();
+const orderStore = useOrderStore();
 
 function goGoods() {
 	uni.switchTab({ url: "/pages/goods/goods" });
@@ -69,6 +71,7 @@ function checkout() {
 	}
 	const order = cartStore.checkout();
 	if (!order) return;
+	orderStore.addOrder(order);
 	uni.showModal({
 		title: "下单成功（mock）",
 		content: "订单号：" + order.orderNo + "\n金额：" + formatPrice(order.total) + "\n共 " + order.count + " 件",
